@@ -77,11 +77,16 @@
     footer { padding: 48px 0 64px; color: var(--muted); }
     .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: end; }
     .small { font-size: .86rem; color: var(--muted); }
+    section[id] { scroll-margin-top: 76px; }
+    .split > * { min-width: 0; }
     @media (max-width: 860px) {
+      nav { position: static; }
+      .eyebrow { letter-spacing: .05em; }
+      section[id] { scroll-margin-top: 1rem; }
       .hero { padding-top: 72px; }
       .hero-meta, .grid.three, .grid.two, .pipeline, .split, .footer-grid { grid-template-columns: 1fr; }
       nav .shell { min-height: auto; padding-top: 18px; padding-bottom: 18px; align-items: flex-start; flex-direction: column; }
-      h1 { font-size: clamp(2.8rem, 16vw, 4.7rem); }
+      h1 { font-size: clamp(2.4rem, 12vw, 4.7rem); }
     }
   </style>
 </head>
@@ -102,9 +107,9 @@
   <main>
     <section class="hero">
       <div class="shell">
-        <div class="eyebrow">v1.1.0 · readiness and production gates</div>
+        <div class="eyebrow"><a href="https://github.com/wandercom/pact/releases/tag/v1.3.0">GitHub release v1.3.0 · boundary register</a></div>
         <h1>Contracts before code.<br><span>Tests as law.</span></h1>
-        <p class="hero-copy">Pact is a contract-first AI software engineering framework. It decides architecture, interfaces, tests, operational maturity, security, privacy, compliance, gates, and monitoring before implementation starts.</p>
+        <p class="hero-copy">Pact turns a task into component contracts and executable tests. Review the plan, then hand it to a coding agent or opt into implementation with <code>--implement</code>.</p>
         <div class="hero-actions">
           <a class="button primary" href="/docs/">Read the docs</a>
           <a class="button" href="https://github.com/wandercom/pact" target="_blank" rel="noopener noreferrer">View source</a>
@@ -121,12 +126,12 @@
 
     <section id="why">
       <div class="shell">
-        <h2>AI can write code quickly. It cannot be trusted to define its own boundaries.</h2>
-        <p class="section-intro">The expensive part of software is not generating code. It is deciding what the system must do, what it must never do, what evidence proves it, and what happens when production disagrees. Pact makes those decisions first.</p>
+        <h2>Do both services agree on the same name?</h2>
+        <p class="section-intro">A client can send one header while the server expects another. Both can pass their own tests. The <a href="/docs/#boundary-register">boundary register in the v1.3.0 source release</a> checks shared identifiers against evidence from each side.</p>
         <div class="grid three">
           <div class="card"><span class="tag">01</span><h3>Architecture first</h3><p>Tasks decompose into explicit components with typed contracts, dependencies, side effects, authority boundaries, and acceptance criteria.</p></div>
           <div class="card"><span class="tag">02</span><h3>Tests first</h3><p>Every contract gets executable tests before implementation. Agents can race, iterate, or fail; the contract remains the judge.</p></div>
-          <div class="card"><span class="tag">03</span><h3>Evidence first</h3><p>Production readiness is not a vibe. It is a file-backed pack of control mapping, trust assertions, threat model, preflight, live validation, and drift checks.</p></div>
+          <div class="card"><span class="tag">03</span><h3>Evidence first</h3><p>The optional production pack checks recorded evidence against the project’s readiness requirements.</p></div>
         </div>
       </div>
     </section>
@@ -141,7 +146,7 @@
           <div class="phase"><b>03</b><span>Decompose into contracts</span></div>
           <div class="phase"><b>04</b><span>Generate tests and validate</span></div>
           <div class="phase"><b>05</b><span>Implement, integrate, review</span></div>
-          <div class="phase"><b>06</b><span>Certify and ship with evidence</span></div>
+          <div class="phase"><b>06</b><span>Review evidence before release</span></div>
         </div>
       </div>
     </section>
@@ -149,7 +154,7 @@
     <section id="readiness">
       <div class="shell split">
         <div>
-          <h2>Readiness is now a typed input, not a late-stage argument.</h2>
+          <h2>Set readiness requirements up front.</h2>
           <p class="section-intro">Every new project gets a default profile, and every AI-authored build spec can override it. Pact then asks the human to confirm the actual bar before decomposition or contract authoring starts.</p>
           <ul class="list">
             <li><strong>Operational maturity:</strong> runbook, rollback, SLOs, escalation, audit evidence.</li>
@@ -173,7 +178,7 @@ config:
 
     <section>
       <div class="shell">
-        <h2>Production is a separate gate, not an afterthought.</h2>
+        <h2>Check the evidence for release.</h2>
         <p class="section-intro">The optional production pack is file-backed and machine-checkable. It rejects stale source fingerprints, missing evidence, placeholder records, broken live validation, and readiness drift from the project config.</p>
         <div class="grid three">
           <div class="card"><h3>Trust assertions</h3><p>State what is trusted, what is external, and what evidence supports the claim.</p></div>
@@ -186,17 +191,18 @@ config:
     <section>
       <div class="shell split">
         <div>
-          <h2>Start with the smallest honest command.</h2>
+          <h2>Create a plan.</h2>
           <p class="section-intro">Pact is useful when the problem has real boundaries, real risk, or real operational consequences. If a single agent can safely do it in one pass, use the single agent.</p>
           <div class="hero-actions"><a class="button primary" href="/docs/">Quick start</a><a class="button" href="https://github.com/wandercom/pact#configuration" target="_blank" rel="noopener noreferrer">Configuration</a></div>
         </div>
         <pre><code>pip install pact-agents
-pact init my-project --spec ai-build-spec.yaml
-pact interview my-project
+pact init my-project
+# Edit my-project/task.md and my-project/sops.md
 pact run my-project
 
 # Optional production gate
 pact production init my-project
+# Supply the required evidence before validation
 pact production validate my-project</code></pre>
       </div>
     </section>
@@ -204,7 +210,7 @@ pact production validate my-project</code></pre>
     <section>
       <div class="shell">
         <h2>Part of the broader tool suite.</h2>
-        <p class="section-intro">Pact is the planning and contract layer. The rest of the suite covers registry, identity, memory, relay, simulation, and governance.</p>
+        <p class="section-intro">Pact is the planning and contract layer. The rest of the suite covers human review, identity, memory, webhook delivery and governance.</p>
         <div class="suite">
           <a href="https://exemplar.tools" target="_blank" rel="noopener noreferrer">exemplar.tools</a>
           <a href="https://signet.tools" target="_blank" rel="noopener noreferrer">signet.tools</a>

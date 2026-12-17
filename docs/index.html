@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pact - Contracts Before Code</title>
-  <meta name="description" content="Multi-agent software engineering framework. Contracts before code. Tests as law. Agents that can't cheat.">
+  <meta name="description" content="Multi-agent software engineering framework. Contracts before code. Tests as law. Check shared identifiers against cited records.">
   <meta property="og:title" content="Pact - Contracts Before Code">
   <meta property="og:description" content="Multi-agent software engineering where architecture is decided before a single line of implementation is written.">
   <meta property="og:type" content="website">
@@ -380,8 +380,17 @@
     }
     footer a { color: var(--text-muted); }
 
+    [id] { scroll-margin-top: 6rem; }
+    pre, .insight-box { max-width: 100%; overflow-x: auto; }
+    .problem-grid > *, .quickstart-grid > *, .sentinel-grid > * { min-width: 0; }
+    .problem .insight-box:has(table) { overflow-x: auto; }
+    #benchmark td:not(:first-child), #benchmark th:not(:first-child) { white-space: nowrap; }
+    .problem p a:not(.btn) { text-decoration: underline; text-underline-offset: .15em; }
     /* Responsive */
     @media (max-width: 768px) {
+      nav { position: static; }
+      nav .container, nav .links, .hero .cta-group { flex-wrap: wrap; gap: 1rem; }
+      .hero { padding: 3rem 0; }
       .hero h1 { font-size: 2.25rem; }
       .hero .subtitle { font-size: 1.1rem; }
       .problem-grid,
@@ -415,13 +424,12 @@
     <p class="subtitle">
       A plan-first software engineering framework where architecture, contracts,
       and tests are decided before implementation. Hand the plan to Claude or Codex,
-      or let Pact implement independently, in parallel, even competitively &mdash;
-      with no way to ship code that doesn't honor its contract.
+      or opt into Pact-managed implementation. Review the resulting code and evidence before release.
     </p>
     <p style="color: var(--text-muted); margin: -20px auto 28px; max-width: 720px;">
       v1 changes the default: existing automation that expects a full build must add <code>--implement</code>.
     </p>
-    <pre style="display: inline-block; text-align: left; margin-bottom: 32px; padding: 16px 32px;"><code><span class="code-cmd">pip install</span> pact-agents</code></pre>
+    <pre style="display: inline-block; text-align: left; margin-bottom: 32px; padding: 16px 32px;"><code><span class="code-cmd">pip install</span> 'pact-agents[llm]'</code></pre>
     <div class="cta-group">
       <a href="https://github.com/wandercom/pact" class="btn btn-primary">Get Started</a>
       <a href="https://pypi.org/project/pact-agents/" class="btn btn-outline">PyPI</a>
@@ -434,28 +442,16 @@
   <div class="container">
     <div class="problem-grid">
       <div>
-        <h2>LLMs are unreliable reviewers.<br>Tests are perfectly reliable judges.</h2>
-        <p>
-          Every multi-agent coding framework has the same problem: how do you know the code is right?
-          Advisory coordination doesn't work. "Looks good to me" doesn't scale.
-        </p>
-        <p>
-          Pact's answer: <span class="highlight">make the tests first, make them mechanical, and let agents
-          iterate until they pass.</span> No negotiation. No review boards. Pass or fail.
-        </p>
-        <p>
-          Code is cheap &mdash; agents generate it in minutes. Contracts are expensive &mdash; they encode
-          hard-won understanding of what the system actually needs to do. Pact makes that inversion explicit.
-        </p>
+        <h2 id="boundary-register">Check both sides of a contract</h2>
+        <p>In the <a href="https://github.com/wandercom/pact/releases/tag/v1.3.0">v1.3.0 GitHub release</a>, a boundary register ties shared identifiers to source files or recorded observations. PyPI 1.2.0 does not include the boundary command. To use it, install the tagged source release in a separate environment.</p>
+        <p>For example, cite the header name used by the client and the one read by the server. Record the expected match in <code>boundary_register.yaml</code>. A different spelling or a changed source digest fails verification.</p>
+        <p><a href="https://github.com/wandercom/pact#boundary-register-never-assume-an-identifier">See the register format</a></p>
       </div>
       <div class="insight-box">
-        <p class="quote">
-          "When a module fails in production, the response isn't 'debug the implementation.'
-          It's: add a test that reproduces the failure, flush the implementation, and let
-          an agent rebuild it. The contract got stricter. The next implementation can't
-          have that bug."
-        </p>
-        <p class="attribution">Contracts accumulate the scar tissue of every production incident. They become the real engineering artifact.</p>
+        <p>From a project with a populated register, run</p>
+        <pre><code>pip install "pact-agents @ git+https://github.com/wandercom/pact.git@v1.3.0"
+pact boundary verify .</code></pre>
+        <p>This checks the cited records. A separate integration test still needs to show that the request works across the boundary.</p>
       </div>
     </div>
   </div>
@@ -571,7 +567,7 @@
       <div class="feature-card">
         <span class="feature-icon">&#x1f9e0;</span>
         <h3>Prompt Caching</h3>
-        <p>Static prompt prefixes cached across API calls. 50-70% input token savings. Cache hit rates tracked in budget metrics. Research results persisted and reused across phases.</p>
+        <p>Static prompt prefixes cached across API calls. Cache hit rates tracked in budget metrics. Research results persisted and reused across phases.</p>
       </div>
       <div class="feature-card">
         <span class="feature-icon">&#x1f3af;</span>
@@ -653,16 +649,16 @@
       <div>
         <h2>Benchmarked on ICPC World Finals</h2>
         <p>
-          5 problems, 212 test cases, Claude Opus 4.6. Pact scores <span class="highlight">212/212 (100%)</span>
-          on problems where single-agent Claude Code tops out at 79% (single-shot) or 92% (iterative with 5 retries).
+          5 problems, 212 test cases, Claude Opus 4.6. The project reports <span class="highlight">212/212 (100%)</span>
+          for Pact, compared with 79% for a single Claude Code attempt and 92% for five attempts.
         </p>
         <p>
           The hardest problem &mdash; <span class="highlight">Trailing Digits</span> (2020 World Finals) &mdash; requires
           O(log n) number theory. Claude Code gets 31/47 even with full test feedback and 5 iterations.
-          Pact's contract pipeline forces the math-first approach and solves it on the first attempt.
+          The project reports that Pact solved this case on the first implementation attempt.
         </p>
         <p style="margin-top: 16px;">
-          <a href="https://github.com/wandercom/pact/blob/main/benchmarks/icpc_official/RESULTS.md" class="btn btn-outline">Full Results</a>
+          <a href="https://github.com/wandercom/pact#benchmark-icpc-world-finals" class="btn btn-outline">Benchmark summary</a>
         </p>
       </div>
       <div class="insight-box">
@@ -742,10 +738,11 @@
   <div class="container">
     <div class="quickstart-grid">
       <div>
-        <h2>Up and running in 60 seconds</h2>
+        <h2>Create your first plan</h2>
         <p>
-          Python 3.12+, two dependencies. <code>pip install pact-agents</code> and go.
-          Generates Python, TypeScript, or JavaScript.
+          Use Python 3.12 or newer. Install <code>pact-agents</code>, then
+          <a href="https://github.com/wandercom/pact#configuration">configure your model backend</a>
+          before running the plan. Use <code>python -m pip show pact-agents</code> to check the installed version.
         </p>
         <p>
           Describe your task in <code>task.md</code>, set your standards in <code>sops.md</code>,
@@ -776,22 +773,23 @@
         </p>
       </div>
       <div>
-        <pre><code><span class="code-comment"># Install from PyPI</span>
-<span class="code-cmd">pip install</span> pact-agents
+        <pre><code><span class="code-comment"># Install from PyPI for the default Anthropic backend</span>
+<span class="code-cmd">pip install</span> 'pact-agents[llm]'
+<span class="code-comment"># Set ANTHROPIC_API_KEY in your environment before running Pact.</span>
 
 <span class="code-comment"># Or with all LLM backends</span>
-<span class="code-cmd">pip install</span> pact-agents<span class="code-flag">[all-backends]</span>
+<span class="code-cmd">pip install</span> 'pact-agents<span class="code-flag">[all-backends]</span>'
 
 <span class="code-comment"># With code analysis tools (tree-sitter)</span>
-<span class="code-cmd">pip install</span> pact-agents<span class="code-flag">[analysis]</span>
+<span class="code-cmd">pip install</span> 'pact-agents<span class="code-flag">[analysis]</span>'
 
 <span class="code-comment"># With packaged Simulacrum review support</span>
-<span class="code-cmd">pip install</span> pact-agents<span class="code-flag">[review]</span>
+<span class="code-cmd">pip install</span> 'pact-agents<span class="code-flag">[review]</span>'
 
 <span class="code-comment"># Create a project</span>
 <span class="code-cmd">pact init</span> my-project
 <span class="code-comment"># Or initialize from an AI-authored build spec</span>
-<span class="code-cmd">pact init</span> my-project <span class="code-flag">--spec</span> ai-build-spec.yaml
+<span class="code-comment"># pact init my-project --spec ai-build-spec.yaml</span>
 <span class="code-comment"># Edit my-project/task.md with your task</span>
 <span class="code-comment"># Edit my-project/sops.md with your standards</span>
 
@@ -800,6 +798,7 @@
 
 <span class="code-comment"># Optional production-readiness pack</span>
 <span class="code-cmd">pact production init</span> my-project
+<span class="code-comment"># Populate the pack with your project’s evidence first</span>
 <span class="code-cmd">pact production fingerprint</span> my-project
 <span class="code-cmd">pact production validate</span> my-project
 

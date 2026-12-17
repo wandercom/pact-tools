@@ -382,7 +382,10 @@
 
     [id] { scroll-margin-top: 6rem; }
     pre, .insight-box { max-width: 100%; overflow-x: auto; }
-    .problem-grid > *, .quickstart-grid > *, .sentinel-grid > * { min-width: 0; overflow-wrap: anywhere; }
+    .problem-grid > *, .quickstart-grid > *, .sentinel-grid > * { min-width: 0; }
+    .problem .insight-box:has(table) { overflow-x: auto; }
+    #benchmark td:not(:first-child), #benchmark th:not(:first-child) { white-space: nowrap; }
+    .problem p a:not(.btn) { text-decoration: underline; text-underline-offset: .15em; }
     /* Responsive */
     @media (max-width: 768px) {
       nav { position: static; }
@@ -426,7 +429,7 @@
     <p style="color: var(--text-muted); margin: -20px auto 28px; max-width: 720px;">
       v1 changes the default: existing automation that expects a full build must add <code>--implement</code>.
     </p>
-    <pre style="display: inline-block; text-align: left; margin-bottom: 32px; padding: 16px 32px;"><code><span class="code-cmd">pip install</span> pact-agents</code></pre>
+    <pre style="display: inline-block; text-align: left; margin-bottom: 32px; padding: 16px 32px;"><code><span class="code-cmd">pip install</span> 'pact-agents[llm]'</code></pre>
     <div class="cta-group">
       <a href="https://github.com/wandercom/pact" class="btn btn-primary">Get Started</a>
       <a href="https://pypi.org/project/pact-agents/" class="btn btn-outline">PyPI</a>
@@ -440,13 +443,14 @@
     <div class="problem-grid">
       <div>
         <h2 id="boundary-register">Check both sides of a contract</h2>
-        <p>In the <a href="https://github.com/wandercom/pact/releases/tag/v1.3.0">v1.3.0 GitHub release</a>, a boundary register ties shared identifiers to source files or recorded observations. Check your installed version before using these commands.</p>
+        <p>In the <a href="https://github.com/wandercom/pact/releases/tag/v1.3.0">v1.3.0 GitHub release</a>, a boundary register ties shared identifiers to source files or recorded observations. PyPI 1.2.0 does not include the boundary command. To use it, install the tagged source release in a separate environment.</p>
         <p>For example, cite the header name used by the client and the one read by the server. Record the expected match in <code>boundary_register.yaml</code>. A different spelling or a changed source digest fails verification.</p>
         <p><a href="https://github.com/wandercom/pact#boundary-register-never-assume-an-identifier">See the register format</a></p>
       </div>
       <div class="insight-box">
         <p>From a project with a populated register, run</p>
-        <pre><code>pact boundary verify .</code></pre>
+        <pre><code>pip install "pact-agents @ git+https://github.com/wandercom/pact.git@v1.3.0"
+pact boundary verify .</code></pre>
         <p>This checks the cited records. A separate integration test still needs to show that the request works across the boundary.</p>
       </div>
     </div>
@@ -734,10 +738,11 @@
   <div class="container">
     <div class="quickstart-grid">
       <div>
-        <h2>Up and running in 60 seconds</h2>
+        <h2>Create your first plan</h2>
         <p>
-          Python 3.12+, two dependencies. <code>pip install pact-agents</code> and go.
-          Generates Python, TypeScript, or JavaScript.
+          Use Python 3.12 or newer. Install <code>pact-agents</code>, then
+          <a href="https://github.com/wandercom/pact#configuration">configure your model backend</a>
+          before running the plan. Use <code>python -m pip show pact-agents</code> to check the installed version.
         </p>
         <p>
           Describe your task in <code>task.md</code>, set your standards in <code>sops.md</code>,
@@ -768,22 +773,23 @@
         </p>
       </div>
       <div>
-        <pre><code><span class="code-comment"># Install from PyPI</span>
-<span class="code-cmd">pip install</span> pact-agents
+        <pre><code><span class="code-comment"># Install from PyPI for the default Anthropic backend</span>
+<span class="code-cmd">pip install</span> 'pact-agents[llm]'
+<span class="code-comment"># Set ANTHROPIC_API_KEY in your environment before running Pact.</span>
 
 <span class="code-comment"># Or with all LLM backends</span>
-<span class="code-cmd">pip install</span> pact-agents<span class="code-flag">[all-backends]</span>
+<span class="code-cmd">pip install</span> 'pact-agents<span class="code-flag">[all-backends]</span>'
 
 <span class="code-comment"># With code analysis tools (tree-sitter)</span>
-<span class="code-cmd">pip install</span> pact-agents<span class="code-flag">[analysis]</span>
+<span class="code-cmd">pip install</span> 'pact-agents<span class="code-flag">[analysis]</span>'
 
 <span class="code-comment"># With packaged Simulacrum review support</span>
-<span class="code-cmd">pip install</span> pact-agents<span class="code-flag">[review]</span>
+<span class="code-cmd">pip install</span> 'pact-agents<span class="code-flag">[review]</span>'
 
 <span class="code-comment"># Create a project</span>
 <span class="code-cmd">pact init</span> my-project
 <span class="code-comment"># Or initialize from an AI-authored build spec</span>
-<span class="code-cmd">pact init</span> my-project <span class="code-flag">--spec</span> ai-build-spec.yaml
+<span class="code-comment"># pact init my-project --spec ai-build-spec.yaml</span>
 <span class="code-comment"># Edit my-project/task.md with your task</span>
 <span class="code-comment"># Edit my-project/sops.md with your standards</span>
 
@@ -792,6 +798,7 @@
 
 <span class="code-comment"># Optional production-readiness pack</span>
 <span class="code-cmd">pact production init</span> my-project
+<span class="code-comment"># Populate the pack with your project’s evidence first</span>
 <span class="code-cmd">pact production fingerprint</span> my-project
 <span class="code-cmd">pact production validate</span> my-project
 

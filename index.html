@@ -53,6 +53,7 @@
     .metric span { color: var(--muted); font-size: .82rem; }
     section { padding: 78px 0; border-top: 1px solid rgba(34,52,77,.72); }
     h2 { font-size: clamp(2rem, 4vw, 3.3rem); letter-spacing: -.055em; margin: 0 0 12px; }
+    main p a:not(.button) { text-decoration: underline; text-underline-offset: .15em; }
     .section-intro { max-width: 720px; color: var(--muted); margin-bottom: 40px; }
     .grid { display: grid; gap: 18px; }
     .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -193,10 +194,12 @@ config:
         <div>
           <h2>Create a plan.</h2>
           <p class="section-intro">Pact is useful when the problem has real boundaries, real risk, or real operational consequences. If a single agent can safely do it in one pass, use the single agent.</p>
-          <div class="hero-actions"><a class="button primary" href="/docs/">Quick start</a><a class="button" href="https://github.com/wandercom/pact#configuration" target="_blank" rel="noopener noreferrer">Configuration</a></div>
+          <div class="hero-actions"><a class="button primary" href="/docs/#quickstart">Quick start</a><a class="button" href="https://github.com/wandercom/pact#configuration" target="_blank" rel="noopener noreferrer">Configuration</a></div>
         </div>
-        <pre><code>pip install pact-agents
+        <pre><code>pip install 'pact-agents[llm]'
+# Set ANTHROPIC_API_KEY in your environment for the default backend.
 pact init my-project
+# Configure the backend in my-project/pact.yaml
 # Edit my-project/task.md and my-project/sops.md
 pact run my-project
 

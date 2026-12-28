@@ -4,3 +4,5 @@
 README.md
 fly.toml
 Dockerfile
+.claude
+node_modules
